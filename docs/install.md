@@ -5,7 +5,21 @@ against them. There is no code yet (#24): this page is the contract the first
 build PR implements, and it grows with the module. The developer workflow
 (`make check`, CI, the release) is [development.md](development.md).
 
-## Supported versions
+What you install from this repository is the adapter module, which builds
+against OMNeT++ and INET and lets a protocol's simulator-free core run inside
+them. Nothing is released yet, so there is nothing to install from it today;
+the OMNeT++ and INET steps below are those releases' own.
+
+## Supported platforms
+
+| Part | Platform | Compiler, C++ standard | CMake | Simulator |
+|------|----------|------------------------|-------|-----------|
+| adapter module (not buildable yet) | Ubuntu 24.04 LTS, x86_64 | GCC 13+ or Clang 17+, C++23 | 3.28+ | OMNeT++ 6.5.0 with INET 4.7.0 |
+
+macOS and Windows are not supported by this repository (OMNeT++ itself
+supports them).
+
+### OMNeT++ and INET versions
 
 The module builds against **one pinned OMNeT++/INET pair** (golden rule 12 of
 [AGENTS.md](../AGENTS.md)). A version change is a single PR that moves the
@@ -25,7 +39,22 @@ Release sources: OMNeT++
 [WHATSNEW](https://github.com/inet-framework/inet/blob/v4.7.0/WHATSNEW)
 (the OMNeT++ version each INET release requires).
 
-## Licences
+## Linux through vcpkg (manifest mode)
+
+Does not apply yet: there is no release, so no vcpkg port, until the first
+release.
+
+## ns-3
+
+Does not apply: this repository is the OMNeT++ adapter. The ns-3 adapter is
+[swarm-adapter-ns3](https://github.com/swarm-routing/swarm-adapter-ns3).
+
+## OMNeT++
+
+The supported pair is OMNeT++ 6.5.0 with INET 4.7.0 (the table above); the
+steps below are that pair's.
+
+### Licences
 
 OMNeT++ is under its **Academic Public License 1.1**
 (`doc/License` in the release tarball). It permits use "for noncommercial
@@ -37,7 +66,7 @@ noncommercial under APL §1 before you install OMNeT++. How this bounds what
 the org distributes: [LICENSING.md](../LICENSING.md),
 [swarm-routing/sim-containers#265](https://github.com/swarm-routing/sim-containers/issues/265).
 
-## Linux
+### Linux
 
 Ubuntu 24.04 LTS (x86_64) is the platform CI will run on, through the
 OMNeT++/INET image `ghcr.io/swarm-routing/omnetpp-dev:6.5.0-inet4.7.0`
@@ -46,7 +75,7 @@ once it is published
 recent distributions work if the tools below are new enough; macOS and
 Windows are not supported by this repository (OMNeT++ itself supports them).
 
-### Required tools
+#### Required tools
 
 | Tool | Version | Why |
 |------|---------|-----|
@@ -70,7 +99,7 @@ sudo apt-get install -y build-essential clang lld gdb bison flex perl \
   python3 python3-dev python3-pip python3-venv libxml2-dev zlib1g-dev cmake git
 ```
 
-### OMNeT++
+#### OMNeT++ 6.5.0
 
 ```bash
 # the release tarball from omnetpp.org/download, then:
@@ -88,14 +117,14 @@ In an empty directory, run `opp_env init`, then
 `opp_env install omnetpp-6.5.0 inet-4.7.0`. The installed packages are usable
 only inside `opp_env shell` or `opp_env run`.
 
-### INET
+#### INET 4.7.0
 
 ```bash
 git clone --branch v4.7.0 --depth 1 https://github.com/inet-framework/inet.git
 cd inet && . ./setenv && make makefiles && make -j"$(nproc)" MODE=release
 ```
 
-### swarm-adapter-omnet
+#### swarm-adapter-omnet
 
 Not buildable yet: the first build PR (a child of epic #2) adds the module,
 `swarm-core.lock` and the `make build` / `make test` recipes, and writes the
@@ -135,3 +164,19 @@ Known incompatibilities that are not bugs:
   giving byte-identical output (golden rule 5) whatever INET's default.
 - **INET 4.7 requires OMNeT++ 6.4 or later** (4.6 requires 6.2 or later);
   older OMNeT++ releases do not build it.
+
+## Troubleshooting
+
+Only failures this repository's own text names; the adapter has no build yet,
+so none of its own are known.
+
+- **INET does not build:** it needs OMNeT++ 6.4 or later (4.7) or 6.2 or later
+  (4.6). Install the pinned pair from the table above.
+- **The adapter's build cannot find OMNeT++:** OMNeT++'s `setenv` does not
+  export `OMNETPP_ROOT`; export it by hand as in the OMNeT++ steps above.
+- **`opp_env` packages are not found:** they are usable only inside
+  `opp_env shell` or `opp_env run`.
+- **You want to publish a binary or image with this module built against
+  OMNeT++:** don't. A binary linking this GPL-2.0-only module with OMNeT++
+  cannot meet both licences, so no image, release binary or binary cache
+  contains it; build from source locally ([LICENSING.md](../LICENSING.md)).
