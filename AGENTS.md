@@ -104,8 +104,14 @@ Org-wide (1–9), then this repo's own.
     version change is one PR that moves the pin, install.md and the CI image
     together. The core's RNG port reads OMNeT++'s seeded streams
     (`getRNG()`, the run's `seed-set`), its clock reads `simTime()`; never
-    wall-clock time or libc `rand()` (golden rule 5). A workaround for an
-    OMNeT++ or INET bug links its RCAPA ID (docs/install.md "Known simulator
+    wall-clock time or libc `rand()` (golden rule 5). An OMNeT++ or INET
+    bug gets its `OMNET-NNN` RCAPA ticket in swarm-routing/sim-tools before
+    any investigation; its record, its row in the
+    [register](https://github.com/swarm-routing/sim-tools/blob/main/docs/omnet-bugs.md)
+    and its patch (`omnetpp/patches/OMNET-NNN/`) live there, a workaround
+    here links its ID, and upstream reports go only through
+    swarm-routing/ns3-upstream-report (its GitHub target is planned,
+    swarm-routing/ns3-upstream-report#139; docs/install.md "Known simulator
     bugs").
 13. **Every glue change carries a test** in `test/` (AntHocNet golden rule 7,
     swarm-adapter-ns3 rule 13); a port's contract test lives with the port in

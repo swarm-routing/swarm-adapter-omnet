@@ -139,15 +139,20 @@ This repository does not build on ns-3: the org's [ns-3 bug register](https://gi
 does not apply to it (swarm-routing/.github#961).
 <!-- org-sync:end known-bugs -->
 
-An OMNeT++ or INET bug that affects this module, or a workaround for one,
-gets an RCAPA ticket first (swarm-routing/sim-tools, as for ns-3; CONTRIBUTING
-"RCAPA"), then a row here, and every workaround in the code links its ID
-(golden rule 12). Upstream reports go to the OMNeT++ or INET issue tracker
-and are linked from the row.
-
-| ID | Simulator, versions | Symptom | Workaround | Upstream |
-|----|---------------------|---------|------------|----------|
-| | | none recorded yet | | |
+An OMNeT++ or INET bug that affects this module, or a suspected one, gets
+its `OMNET-NNN` RCAPA ticket in swarm-routing/sim-tools before any
+investigation (maintainer decision 2026-12-08, swarm-routing/.github#1197;
+CONTRIBUTING "RCAPA"). The org's register of these bugs is sim-tools'
+[`docs/omnet-bugs.md`](https://github.com/swarm-routing/sim-tools/blob/main/docs/omnet-bugs.md),
+each bug's record is in its
+[`docs/omnet-rcapa/`](https://github.com/swarm-routing/sim-tools/tree/main/docs/omnet-rcapa),
+and a patch to OMNeT++'s or INET's own source lives there, in
+[`omnetpp/patches/OMNET-NNN/`](https://github.com/swarm-routing/sim-tools/tree/main/omnetpp/patches),
+not here. Every workaround in this repository's code links its ID (golden
+rule 12). Upstream reports go only through
+swarm-routing/ns3-upstream-report (its GitHub target, for OMNeT++'s and
+INET's trackers, is planned: swarm-routing/ns3-upstream-report#139), never
+filed by hand from here.
 
 Known incompatibilities that are not bugs:
 
