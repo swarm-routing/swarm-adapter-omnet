@@ -21,8 +21,7 @@ dual-licensed part of its own.
 A new directory gets its row here in the same PR (golden rule 1).
 
 <!-- org-sync:begin licence-texts -->
-Texts: [`LICENSE`](LICENSE) (GPL-2.0) and [`LICENSE-MIT`](LICENSE-MIT) (the
-MIT option). Each source file states its licence in its
+Text: [`LICENSE`](LICENSE) (GPL-2.0). Each source file states its licence in its
 `SPDX-License-Identifier` line; CI checks it
 (`swarm-routing/.github` `cmd/check-headers`; locally `make headers`).
 <!-- org-sync:end licence-texts -->
